@@ -1,0 +1,421 @@
+{
+  "name": "Gestão de Demandas de Clientes",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1JeG7-p02ntfBr7e3xOevRccPdHAPEScBWNsJVsqetLs",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "clientes",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome": "= {{ $json.Nome }}",
+            "Sobrenome": "= {{ $json.Sobrenome }}",
+            "Email": "= {{ $json.Email }}",
+            "Assunto": "={{ $json.Assunto }}",
+            "Curso": "={{ $json.Curso }}",
+            "Telefone": "27997071373"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sobrenome",
+              "displayName": "Sobrenome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Assunto",
+              "displayName": "Assunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Curso",
+              "displayName": "Curso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Telefone",
+              "displayName": "Telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        16
+      ],
+      "id": "28f1d038-c4f7-450e-a05c-598e7226b815",
+      "name": "Tabela de Controle Mensagens dos clientes",
+      "credentials": {
+        "googleApi": {
+          "id": "hem0POyi0L7EBKab",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6568546495",
+        "text": "=Um novo cliente enviou um formulário: \nemail:{{ $('Formulário Gatilho').item.json.Email }}\nAssunto: {{ $('Formulário Gatilho').item.json.Assunto }}\nCurso:{{ $('Formulário Gatilho').item.json.Curso }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Resposta suporte",
+                    "additionalFields": {
+                      "callback_data": "={{ $('Tabela de Controle Mensagens dos clientes').item.json.Email }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        16
+      ],
+      "id": "bd6c8fd3-e600-4b52-a96f-89016f1cdf06",
+      "name": "Aviso para equipe de suporte",
+      "webhookId": "fc5d0608-1f9f-43d6-b5b8-d6d5f5a02856",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "KO1EHMRdfgDiuxed",
+          "name": "n8n ia bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=m2biam@gmail.com",
+        "subject": "Resposta sobre a sua demanda",
+        "message": "=Olá, {{ $('Formulário Gatilho').item.json.Nome }}  |Trata-se de um erro de configuração. Para resolver faça o seguinte: execute o nó anterior ao nó Salvar leads. Em seguida, abra o nó Salvar leads, e no campo nome, puxe o item nome do nó anterior e insira neste campo. Em seguida, execute o nó Salvar leads. \nEstamos à disposição caso tenha mais alguma dúvida.\nAtenciosamente, \nEquipe de Suporte ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        16
+      ],
+      "id": "6be398be-8290-4035-a039-0d39a7c65bda",
+      "name": "Resposta do suporte",
+      "webhookId": "7962eaa9-7e3e-4c64-9c71-ac486a767c23",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L1V2uTbUrmuC2EEm",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Função: Indica o ponto de partida do fluxo, onde o cliente envia a demanda.",
+        "height": 304,
+        "width": 208,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        -80
+      ],
+      "id": "89f1aff7-f835-4dd5-8939-6cd546825e14",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Função: Registro das mensagens recebidas para histórico.",
+        "height": 304,
+        "width": 224,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        176,
+        -80
+      ],
+      "id": "4ee9a573-93f4-4c2e-af50-23463f54f9c8",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Função: Mensagem automática para manter o cliente informado.",
+        "height": 304,
+        "width": 208,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        432,
+        -80
+      ],
+      "id": "c9b17bc3-cc17-4a0f-8796-945f6f4e2575",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Notificação interna para que o time saiba da nova demanda.",
+        "height": 304,
+        "width": 208,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        672,
+        -80
+      ],
+      "id": "7fa9d556-fba5-4dc1-b915-36c670686b72",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Comunicação final com o cliente após análise.",
+        "height": 304,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        928,
+        -80
+      ],
+      "id": "32bfa73d-1a87-4848-a814-acafac4f3957",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "Logs / Monitoramento\n\nAcompanhamento técnico das execuções.",
+        "height": 304,
+        "width": 192,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        -80
+      ],
+      "id": "09b2a678-3f67-40bc-aa5f-0b194c80db2f",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "formTitle": "Formulário de contato",
+        "formDescription": "Entre em contato conosco caso tenha alguma dúvida em relação a sua automação.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nome",
+              "placeholder": "Digite seu nome",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Sobrenome",
+              "placeholder": "Digite seu sobrenome",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "Digite seu email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Assunto",
+              "placeholder": "Escreva resumidamente qual o assunto do seu contato.",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Curso",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Automação Redes Sociais"
+                  },
+                  {
+                    "option": "Automação captura de leads"
+                  },
+                  {
+                    "option": "Automação agendamento com IA"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -48,
+        16
+      ],
+      "id": "2ac670a5-9a15-47e2-894a-eb5dd43accb3",
+      "name": "Formulário Gatilho",
+      "webhookId": "d5e6720d-00ff-450b-9675-40de71bda58f"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Formulário Gatilho').item.json.Email }}",
+        "subject": "={{ $json.Assunto }}",
+        "message": "=Oi {{ $('Formulário Gatilho').item.json.Nome }}\nObrigado pelo seu contato. Gostaríamos de conirmar que recebemos sua mensagem e entraremos em contato em breve para te dar uma resposta adequada.\nAtenciosamente, \nEquipe de suporte",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        16
+      ],
+      "id": "d24b2acf-64fc-4f06-8ee8-f5063fec1c36",
+      "name": "Aviso ao cliente: Breve responderemos",
+      "webhookId": "af123357-bd9e-438a-91c6-9499de3b4b4b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L1V2uTbUrmuC2EEm",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Tabela de Controle Mensagens dos clientes": {
+      "main": [
+        [
+          {
+            "node": "Aviso ao cliente: Breve responderemos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso para equipe de suporte": {
+      "main": [
+        [
+          {
+            "node": "Resposta do suporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formulário Gatilho": {
+      "main": [
+        [
+          {
+            "node": "Tabela de Controle Mensagens dos clientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso ao cliente: Breve responderemos": {
+      "main": [
+        [
+          {
+            "node": "Aviso para equipe de suporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e45b9c6f-38ca-4574-b888-868cb31d72d2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2de5675f7b09bce4c4c26c1f75eba25fd42c8abfde039018a4ca3778bf501de4"
+  },
+  "id": "jcxaV3Pct0Gvoct5",
+  "tags": [
+    {
+      "name": "atendimento",
+      "id": "HybKM61G12aXUd5b",
+      "updatedAt": "2026-03-02T20:51:14.307Z",
+      "createdAt": "2026-03-02T20:51:14.307Z"
+    }
+  ]
+}
